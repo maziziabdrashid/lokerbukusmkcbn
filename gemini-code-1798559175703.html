@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewaan Loker 2026 - Koperasi SMK CBN</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.3rem; margin: 0 0 4px; color: #1e3a8a; text-align: center; }
+    .subtitle { text-align: center; font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+    .badge { background: #dbeafe; color: #1e40af; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 20px; }
+    .badge.closed { background: #fee2e2; color: #991b1b; }
+    label { display: block; font-weight: 600; margin-top: 12px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    .payment-box { background: #f8fafc; border: 1px dashed #64748b; padding: 16px; border-radius: 8px; margin-top: 20px; text-align: center; }
+    .payment-box img { max-width: 200px; border-radius: 8px; margin: 10px 0; }
+    .terms { background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 0.85rem; }
+    .checkbox-label { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-weight: normal; }
+    .checkbox-label input { width: auto; margin-top: 3px; }
+    button { width: 100%; padding: 12px; background: #1e40af; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    #msg { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>KOPERASI SMK CONVENT BUKIT NANAS</h1>
+    <div class="subtitle">Borang & Surat Aku Janji Penyewaan Loker (Tahun 2026)</div>
+
+    <div id="quotaBadge" class="badge">Menyemak baki loker...</div>
+
+    <form id="lockerForm" style="display:none;">
+      <label>Nama Penuh Murid</label>
+      <input type="text" id="nama" required placeholder="Seperti dalam kad pengenalan">
+
+      <label>No. Kad Pengenalan (tanpa sengkang)</label>
+      <input type="text" id="ic" required placeholder="Contoh: 100512140123" pattern="[0-9]{12}" title="Masukkan 12 digit nombor IC">
+
+      <div class="row">
+        <div>
+          <label>Tingkatan</label>
+          <select id="tingkatan" required>
+            <option value="">-- Pilih --</option>
+            <option value="1">Tingkatan 1</option>
+            <option value="2">Tingkatan 2</option>
+            <option value="3">Tingkatan 3</option>
+            <option value="4">Tingkatan 4</option>
+            <option value="5">Tingkatan 5</option>
+          </select>
+        </div>
+        <div>
+          <label>Kelas</label>
+          <select id="kelas" required>
+            <option value="">-- Pilih --</option>
+            <option value="C">C</option>
+            <option value="B">B</option>
+            <option value="N">N</option>
+            <option value="E">E</option>
+            <option value="R">R</option>
+            <option value="S">S</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Emel (untuk pengesahan & salinan Aku Janji)</label>
+      <input type="email" id="emel" required placeholder="contoh@gmail.com">
+
+      <label>No. Telefon (Murid / Ibu Bapa / Penjaga)</label>
+      <input type="tel" id="telefon" required placeholder="Contoh: 0123456789">
+
+      <div class="payment-box">
+        <strong>Maklumat Pembayaran (Jumlah: RM 100.00)</strong><br>
+        <small>Sewa: RM 70.00 | Deposit: RM 30.00</small><br><br>
+        <div>Bank: <b>[NAMA BANK ANDA]</b></div>
+        <div>No. Akaun: <b>[NOMBOR AKAUN ANDA]</b></div>
+        <div>Penerima: <b>KOPERASI SMK CONVENT BUKIT NANAS</b></div>
+        <!-- Letak fail gambar kod QR bernama qr.png dalam GitHub -->
+        <img src="qr.png" alt="Kod QR DuitNow">
+      </div>
+
+      <label>Muat Naik Resit Bayaran (Gambar / PDF)</label>
+      <input type="file" id="resit" accept="image/*,application/pdf" required>
+
+      <div class="terms">
+        <strong>Syarat Deposit TIDAK Dikembalikan:</strong>
+        <ol style="margin: 6px 0 0; padding-left: 18px;">
+          <li>Tidak memulangkan kunci pada masa yang ditetapkan.</li>
+          <li>Kunci loker hilang atau rosak.</li>
+          <li>Meletakkan barang-barang larangan di dalam loker.</li>
+          <li>Barang peribadi masih berada di loker selepas pemulangan kunci.</li>
+        </ol>
+        <label class="checkbox-label">
+          <input type="checkbox" id="setuju" required>
+          <span>Saya bersetuju dengan Surat Aku Janji dan peraturan penyewaan loker di atas.</span>
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn">Hantar Pendaftaran & Resit</button>
+    </form>
+
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "WEB_APP_URL_ANDA"; // Gantikan dengan URL Apps Script anda
+
+    async function checkQuota() {
+      const badge = document.getElementById('quotaBadge');
+      const form = document.getElementById('lockerForm');
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=quota`);
+        const data = await res.json();
+        if (data.statusSistem !== 'BUKA') {
+          badge.className = 'badge closed';
+          badge.textContent = 'Pendaftaran ditutup buat sementara waktu.';
+          return;
+        }
+        if (data.baki <= 0) {
+          badge.className = 'badge closed';
+          badge.textContent = 'Maaf, kuota 285 loker telah PENUH.';
+          return;
+        }
+        badge.textContent = `Baki Loker Tersedia: ${data.baki} /${data.maksimum}`;
+        form.style.display = 'block';
+      } catch (err) {
+        badge.className = 'badge closed';
+        badge.textContent = 'Gagal memuatkan status kuota. Sila cuba sebentar lagi.';
+      }
+    }
+
+    document.getElementById('lockerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const msg = document.getElementById('msg');
+      btn.disabled = true;
+      btn.textContent = 'Sedang menghantar...';
+      msg.style.display = 'none';
+
+      const file = document.getElementById('resit').files[0];
+      const reader = new FileReader();
+      reader.onload = async function() {
+        const base64Data = reader.result.split(',')[1];
+        const payload = {
+          nama: document.getElementById('nama').value.trim(),
+          ic: document.getElementById('ic').value.trim(),
+          tingkatan: document.getElementById('tingkatan').value,
+          kelas: document.getElementById('kelas').value,
+          emel: document.getElementById('emel').value.trim(),
+          telefon: document.getElementById('telefon').value.trim(),
+          resitBase64: base64Data,
+          resitMime: file.type
+        };
+
+        try {
+          const res = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          msg.style.display = 'block';
+          if (result.status === 'success') {
+            msg.style.background = '#dcfce7';
+            msg.style.color = '#166534';
+            msg.textContent = `Berjaya! No. Rujukan anda: ${result.rujukan}. Sila semak emel anda untuk salinan Surat Aku Janji.`;
+            document.getElementById('lockerForm').reset();
+            checkQuota();
+          } else {
+            msg.style.background = '#fee2e2';
+            msg.style.color = '#991b1b';
+            msg.textContent = result.message;
+          }
+        } catch (err) {
+          msg.style.display = 'block';
+          msg.style.background = '#fee2e2';
+          msg.style.color = '#991b1b';
+          msg.textContent = 'Ralat sambungan. Sila cuba lagi.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Hantar Pendaftaran & Resit';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    checkQuota();
+  </script>
+</body>
+</html>

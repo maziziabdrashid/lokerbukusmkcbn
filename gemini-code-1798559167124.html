@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin - Loker SMK CBN 2026</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; padding: 20px; background: #f3f4f6; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; max-width: 1100px; margin: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    select, input, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; }
+    button { background: #1e40af; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.danger { background: #dc2626; }
+    button.success { background: #16a34a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid #94a3b8; padding: 8px; text-align: left; }
+    th { background: #e2e8f0; }
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      .print-only { display: block; text-align: center; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="loginBox" class="no-print">
+      <h2>Log Masuk Admin Koperasi SMK CBN</h2>
+      <input type="password" id="adminPass" placeholder="Masukkan kata laluan admin">
+      <button onclick="loadData()">Masuk</button>
+    </div>
+
+    <div id="panel" style="display:none;">
+      <div class="print-only">
+        <h2 style="margin:0;">SENARAI PENYERAHAN KUNCI LOKER 2026</h2>
+        <p id="printSubtitle" style="margin:4px 0;"></p>
+      </div>
+
+      <div class="controls no-print">
+        <button id="toggleBtn" onclick="toggleSystem()">Tutup Sementara</button>
+        <select id="filterMode" onchange="renderTable()">
+          <option value="ALL">Susunan: Gabung Semua (Tingkatan → Kelas → Nama)</option>
+          <option value="FORM">Tapis ikut Tingkatan</option>
+          <option value="CLASS">Tapis ikut Kelas</option>
+        </select>
+        <select id="filterValue" onchange="renderTable()" style="display:none;"></select>
+        <button class="success" onclick="window.print()">Cetak Senarai (PDF)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th width="4%">Bil</th>
+            <th>Nama Penuh</th>
+            <th width="8%">Kelas</th>
+            <th width="12%">No. IC</th>
+            <th class="no-print">Resit</th>
+            <th class="no-print">Status Bayaran</th>
+            <th width="8%">Blok</th>
+            <th width="10%">No. Loker</th>
+            <th width="15%">Tandatangan</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "WEB_APP_URL_ANDA"; // Gantikan dengan URL Apps Script anda
+    let allRows = [];
+    let currentPass = "";
+    let systemStatus = "BUKA";
+
+    async function loadData() {
+      currentPass = document.getElementById('adminPass').value;
+      const res = await fetch(`${WEB_APP_URL}?action=list&pass=${encodeURIComponent(currentPass)}`);
+      const json = await res.json();
+      if (json.status !== 'ok') { alert(json.message); return; }
+      allRows = json.data;
+      systemStatus = json.statusSistem;
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('panel').style.display = 'block';
+      updateToggleBtn();
+      renderTable();
+    }
+
+    function updateToggleBtn() {
+      const btn = document.getElementById('toggleBtn');
+      if (systemStatus === 'BUKA') {
+        btn.textContent = 'Status: BUKA (Klik untuk Tutup Sementara)';
+        btn.className = 'danger';
+      } else {
+        btn.textContent = 'Status: TUTUP (Klik untuk Buka Semula)';
+        btn.className = 'success';
+      }
+    }
+
+    async function toggleSystem() {
+      const newStatus = systemStatus === 'BUKA' ? 'TUTUP' : 'BUKA';
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'toggleSystem', pass: currentPass, newStatus })
+      });
+      const json = await res.json();
+      if (json.status === 'success') {
+        systemStatus = newStatus;
+        updateToggleBtn();
+      }
+    }
+
+    async function changeStatus(rowIndex, val) {
+      await fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'updateStatus', pass: currentPass, rowIndex, statusBayaran: val })
+      });
+    }
+
+    function renderTable() {
+      const mode = document.getElementById('filterMode').value;
+      const valSelect = document.getElementById('filterValue');
+      let filtered = [...allRows];
+
+      if (mode === 'FORM') {
+        if (valSelect.style.display === 'none' || valSelect.dataset.mode !== 'FORM') {
+          valSelect.innerHTML = ['1','2','3','4','5'].map(f => `<option value="${f}">Tingkatan ${f}</option>`).join(''); valSelect.style.display = 'inline-block'; valSelect.dataset.mode = 'FORM'; } filtered = filtered.filter(r => r.tingkatan === valSelect.value); document.getElementById('printSubtitle').textContent = `Tingkatan ${valSelect.value}`;
+      } else if (mode === 'CLASS') {
+        const classes = [...new Set(allRows.map(r => r.kelasPenuh))].sort();
+        if (valSelect.style.display === 'none' || valSelect.dataset.mode !== 'CLASS') {
+          valSelect.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join(''); valSelect.style.display = 'inline-block'; valSelect.dataset.mode = 'CLASS'; } filtered = filtered.filter(r => r.kelasPenuh === valSelect.value); document.getElementById('printSubtitle').textContent = `Kelas ${valSelect.value}`;
+      } else {
+        valSelect.style.display = 'none';
+        document.getElementById('printSubtitle').textContent = `Semua Tingkatan & Kelas`;
+      }
+
+      filtered.sort((a, b) => a.kelasPenuh.localeCompare(b.kelasPenuh) || a.nama.localeCompare(b.nama));
+
+      document.getElementById('tbody').innerHTML = filtered.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${r.nama}</td>
+          <td>${r.kelasPenuh}</td>
+          <td>${r.ic}</td>
+          <td class="no-print"><a href="${r.resit}" target="_blank">Lihat Resit</a></td>
+          <td class="no-print">
+            <select onchange="changeStatus(${r.rowIndex}, this.value)">
+              <option value="Menunggu Semakan" ${r.status === 'Menunggu Semakan' ? 'selected' : ''}>Menunggu Semakan</option>
+              <option value="Disahkan" ${r.status === 'Disahkan' ? 'selected' : ''}>Disahkan</option>
+              <option value="Ditolak" ${r.status === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
+            </select>
+          </td>
+          <td></td>
+          <td></td>
+          <td style="height: 36px;"></td>
+        </tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
