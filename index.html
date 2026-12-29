@@ -3,155 +3,1220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sewaan Loker 2027 - Koperasi SMK CBN</title>
+  <title>Sewaan Loker 2027 — Koperasi SMK Convent Bukit Nanas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, Arial, sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; padding: 20px; }
-    .container { max-width: 600px; margin: auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    h1 { font-size: 1.3rem; margin: 0 0 4px; color: #1e3a8a; text-align: center; }
-    .subtitle { text-align: center; font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
-    .badge { background: #dbeafe; color: #1e40af; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 20px; }
-    .badge.closed { background: #fee2e2; color: #991b1b; }
-    label { display: block; font-weight: 600; margin-top: 12px; font-size: 0.9rem; }
-    input, select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
-    .row { display: flex; gap: 12px; }
-    .row > div { flex: 1; }
-    .payment-box { background: #f8fafc; border: 1px dashed #64748b; padding: 16px; border-radius: 8px; margin-top: 20px; text-align: center; }
-    .payment-box img { max-width: 200px; border-radius: 8px; margin: 10px 0; }
-    .terms { background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 0.85rem; }
-    .checkbox-label { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-weight: normal; }
-    .checkbox-label input { width: auto; margin-top: 3px; }
-    button { width: 100%; padding: 12px; background: #1e40af; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
-    #msg { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; font-weight: 500; }
+    :root {
+      --navy-950: #0b1938;
+      --navy-900: #102454;
+      --navy-800: #1e3a8a;
+      --navy-100: #dbeafe;
+      --navy-50: #eff6ff;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+      --green-700: #15803d;
+      --green-100: #dcfce7;
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-lg: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: linear-gradient(180deg, #e8eef7 0%, #f1f5f9 45%, #f8fafc 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #fff;
+      padding: 36px 20px 76px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.18), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(96, 165, 250, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .logo-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 3px solid rgba(245, 158, 11, 0.75);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.25rem, 3.8vw, 1.75rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    /* Main Card */
+    .wrapper {
+      max-width: 680px;
+      margin: -48px auto 40px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      overflow: hidden;
+    }
+    .card-body { padding: 24px; }
+
+    /* Quota Banner */
+    .quota-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .quota-card.open { background: var(--navy-50); border-color: #bfdbfe; }
+    .quota-card.low { background: var(--gold-50); border-color: #fcd34d; }
+    .quota-card.closed { background: var(--red-100); border-color: #fca5a5; }
+    .quota-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quota-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+    }
+    .quota-card.low .quota-label { color: var(--gold-600); }
+    .quota-card.closed .quota-label { color: var(--red-700); }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--slate-500);
+      flex-shrink: 0;
+    }
+    .quota-card.open .status-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+      animation: pulse 2s infinite;
+    }
+    .quota-card.low .status-dot { background: var(--gold-500); }
+    .quota-card.closed .status-dot { background: var(--red-700); }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+    }
+    .quota-count { font-size: 0.95rem; font-weight: 800; color: var(--navy-900); }
+    .quota-card.closed .quota-count { color: var(--red-700); }
+    .progress-track {
+      height: 8px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-800), #2563eb);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+    .quota-card.low .progress-fill { background: linear-gradient(90deg, var(--gold-500), #ea580c); }
+    .quota-sub {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .retry-btn {
+      background: #fff;
+      color: var(--red-700);
+      border: 1px solid #f87171;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Closed / Notice Box */
+    .notice-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--slate-600);
+    }
+    .notice-state svg { width: 48px; height: 48px; margin-bottom: 12px; color: var(--slate-500); }
+    .notice-state h3 { margin: 0 0 6px; color: var(--slate-900); }
+
+    /* Step Section Headers */
+    .section {
+      padding: 20px 0;
+      border-top: 1px solid var(--slate-200);
+    }
+    .section:first-of-type { border-top: none; padding-top: 4px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-head h2 { font-size: 1.02rem; font-weight: 700; margin: 0; color: var(--navy-900); }
+    .section-head span { display: block; font-size: 0.78rem; color: var(--slate-500); font-weight: 400; }
+
+    /* Sub-divider inside Step 1 */
+    .sub-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-800);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--slate-200);
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .label-hint { font-size: 0.74rem; font-weight: 500; color: var(--slate-500); }
+    .label-hint.ok { color: var(--green-700); font-weight: 600; }
+    .req { color: #dc2626; margin-left: 2px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+    .field-note { font-size: 0.75rem; color: var(--slate-500); margin-top: 4px; }
+
+    /* Fee Breakdown & Payment Card */
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      font-size: 0.88rem;
+    }
+    .fee-table td { padding: 9px 14px; border-bottom: 1px solid var(--slate-100); }
+    .fee-table td:last-child { text-align: right; font-weight: 600; }
+    .fee-table tr.total td {
+      background: var(--navy-50);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 0.96rem;
+      border-bottom: none;
+    }
+
+    .payment-panel {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 168px;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .bank-detail { font-size: 0.86rem; }
+    .bank-item { margin-bottom: 10px; }
+    .bank-item:last-child { margin-bottom: 0; }
+    .bank-item small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .bank-item strong { color: var(--slate-900); font-size: 0.95rem; }
+    .acct-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .acct-num {
+      font-size: 1.15rem !important;
+      font-weight: 800;
+      color: var(--navy-900) !important;
+      letter-spacing: 0.04em;
+    }
+    .copy-btn {
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      color: var(--navy-900);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover { background: var(--navy-50); border-color: var(--navy-800); }
+    .copy-btn.copied { background: var(--green-100); border-color: #86efac; color: var(--green-700); }
+
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .qr-box:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .qr-box img { width: 100%; max-width: 148px; height: auto; display: block; margin: 0 auto 6px; border-radius: 4px; }
+    .qr-box span { font-size: 0.72rem; font-weight: 600; color: var(--slate-500); }
+    .qr-fallback {
+      padding: 20px 8px;
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      border-radius: 6px;
+    }
+
+    /* Dropzone Upload */
+    .dropzone {
+      border: 2px dashed var(--slate-300);
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--navy-800); background: var(--navy-50); }
+    .dropzone svg { width: 34px; height: 34px; color: var(--navy-800); margin-bottom: 6px; }
+    .dropzone p { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--slate-700); }
+    .dropzone small { display: block; margin-top: 4px; font-size: 0.76rem; color: var(--slate-500); }
+    #resit { display: none; }
+
+    .file-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      background: #fff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .file-preview img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--slate-200); flex-shrink: 0; }
+    .file-pdf-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      background: var(--red-100);
+      color: var(--red-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .file-meta { flex: 1; min-width: 0; }
+    .file-meta strong { display: block; font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta span { font-size: 0.75rem; color: var(--slate-500); }
+    .file-remove {
+      background: var(--slate-100);
+      color: var(--red-700);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-remove:hover { background: var(--red-100); }
+
+    /* Terms & Agreement */
+    .terms-box {
+      background: var(--gold-50);
+      border: 1.5px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.86rem;
+      color: var(--slate-700);
+    }
+    .terms-box strong.terms-title {
+      display: block;
+      color: var(--gold-600);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .terms-box ol { margin: 0 0 10px; padding-left: 20px; }
+    .terms-box li { margin-bottom: 5px; }
+    .terms-promise {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-left: 3px solid var(--gold-500);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .agree-list { display: flex; flex-direction: column; gap: 8px; }
+    .agree-label {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      background: #fff;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #fcd34d;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--slate-900);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .agree-label:hover { background: #fffdf5; border-color: var(--gold-500); }
+    .agree-label input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--navy-900);
+      flex-shrink: 0;
+    }
+
+    /* Info tip */
+    .handover-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--navy-50);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      color: var(--navy-900);
+      margin-top: 14px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      margin-top: 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.55);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error alert */
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--red-100);
+      border: 1px solid #fca5a5;
+      color: var(--red-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Success Card */
+    .success-view { display: none; text-align: center; padding: 20px 8px 10px; }
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-view h2 { margin: 0 0 6px; color: var(--navy-900); font-size: 1.3rem; }
+    .success-view p.lead { margin: 0 0 18px; color: var(--slate-600); font-size: 0.9rem; }
+    .ref-box {
+      background: var(--navy-50);
+      border: 1.5px dashed #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .ref-box small {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      font-weight: 700;
+    }
+    .ref-code { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); letter-spacing: 0.04em; margin: 4px 0 8px; }
+    .summary-mini {
+      text-align: left;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .summary-mini div { display: flex; justify-content: space-between; padding: 4px 0; gap: 10px; }
+    .summary-mini span { color: var(--slate-500); }
+    .summary-mini strong { text-align: right; color: var(--slate-900); }
+    .secondary-btn {
+      background: #fff;
+      color: var(--navy-900);
+      border: 1.5px solid var(--slate-300);
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-btn:hover { background: var(--slate-50); border-color: var(--navy-800); }
+
+    /* Lightbox Modal for QR */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-content img { width: 100%; border-radius: var(--radius-sm); margin-bottom: 12px; }
+    .modal-content p { margin: 0 0 12px; font-size: 0.85rem; color: var(--slate-600); }
+
+    /* Footer */
+    footer { text-align: center; font-size: 0.78rem; color: var(--slate-500); padding: 4px 16px 32px; }
+    footer a { color: var(--slate-500); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--navy-800); text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero { padding: 28px 16px 68px; }
+      .card-body { padding: 18px 16px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .payment-panel { grid-template-columns: 1fr; text-align: center; }
+      .acct-row { justify-content: center; }
+      .qr-box { max-width: 210px; margin: 0 auto; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>KOPERASI SMK CONVENT BUKIT NANAS</h1>
-    <div class="subtitle">Borang & Surat Aku Janji Penyewaan Loker (Tahun 2027)</div>
 
-    <div id="quotaBadge" class="badge">Menyemak baki loker...</div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-wrap" id="logoContainer">
+        <img src="logo.png" alt="Logo SMK Convent Bukit Nanas" onerror="document.getElementById('logoContainer').style.display='none'">
+      </div>
+      <div class="year-pill">Koperasi Sekolah • Sesi <span class="tahunText">2027</span></div>
+      <h1>SMK Convent Bukit Nanas</h1>
+      <p>Portal Pendaftaran &amp; Surat Aku Janji Penyewaan Loker</p>
+    </div>
+  </header>
 
-    <form id="lockerForm" style="display:none;">
-      <label>Nama Penuh Murid</label>
-      <input type="text" id="nama" required placeholder="Seperti dalam kad pengenalan">
+  <main class="wrapper">
+    <div class="card">
+      <div class="card-body">
 
-      <label>No. Kad Pengenalan (tanpa sengkang)</label>
-      <input type="text" id="ic" required placeholder="Contoh: 100512140123" pattern="[0-9]{12}" title="Masukkan 12 digit nombor IC">
-
-      <div class="row">
-        <div>
-          <label>Tingkatan</label>
-          <select id="tingkatan" required>
-            <option value="">-- Pilih --</option>
-            <option value="1">Tingkatan 1</option>
-            <option value="2">Tingkatan 2</option>
-            <option value="3">Tingkatan 3</option>
-            <option value="4">Tingkatan 4</option>
-            <option value="5">Tingkatan 5</option>
-          </select>
+        <!-- Live Quota Bar -->
+        <div id="quotaCard" class="quota-card">
+          <div class="quota-top">
+            <div class="quota-label">
+              <span class="status-dot"></span>
+              <span id="quotaStatusText">Menyemak status pendaftaran...</span>
+            </div>
+            <div class="quota-count" id="quotaCountText"></div>
+          </div>
+          <div class="progress-track" id="progressTrack" style="display:none;">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="quota-sub" id="quotaSub">
+            <span>Sila tunggu sebentar sementara sistem memuatkan baki loker terkini.</span>
+          </div>
         </div>
-        <div>
-          <label>Kelas</label>
-          <select id="kelas" required>
-            <option value="">-- Pilih --</option>
-            <option value="C">C</option>
-            <option value="B">B</option>
-            <option value="N">N</option>
-            <option value="E">E</option>
-            <option value="R">R</option>
-            <option value="S">S</option>
-          </select>
+
+        <!-- Closed / Full State -->
+        <div id="closedState" class="notice-state" style="display:none;">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+          <h3 id="closedTitle">Pendaftaran Tidak Tersedia</h3>
+          <p id="closedDesc">Sila hubungi pihak Koperasi SMK Convent Bukit Nanas untuk maklumat lanjut.</p>
         </div>
+
+        <!-- Registration Form -->
+        <form id="lockerForm" style="display:none;" novalidate>
+
+          <!-- Step 1 -->
+          <div class="section">
+            <div class="section-head">
+              <div class="step-num">1</div>
+              <div>
+                <h2>Maklumat Murid &amp; Ibu/Bapa/Penjaga</h2>
+                <span>Pastikan semua maklumat dan emel diisi dengan tepat</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="nama"><span>Nama Penuh Murid <span class="req">*</span></span></label>
+              <input type="text" id="nama" required placeholder="Contoh: NUR AISYAH BINTI AHMAD" autocomplete="name">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="ic">
+                  <span>No. Kad Pengenalan <span class="req">*</span></span>
+                  <span class="label-hint" id="icCounter">0 / 12 digit</span>
+                </label>
+                <input type="text" id="ic" required inputmode="numeric" placeholder="12 digit tanpa sengkang" maxlength="14">
+              </div>
+
+              <div class="field">
+                <label for="telefon"><span>No. Telefon Murid <span class="req">*</span></span></label>
+                <input type="tel" id="telefon" required inputmode="tel" placeholder="Contoh: 0123456789" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tingkatan"><span>Tingkatan <span class="req">*</span></span></label>
+                <select id="tingkatan" required>
+                  <option value="">— Pilih Tingkatan —</option>
+                  <option value="1">Tingkatan 1</option>
+                  <option value="2">Tingkatan 2</option>
+                  <option value="3">Tingkatan 3</option>
+                  <option value="4">Tingkatan 4</option>
+                  <option value="5">Tingkatan 5</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kelas"><span>Kelas <span class="req">*</span></span></label>
+                <select id="kelas" required>
+                  <option value="">— Pilih Kelas —</option>
+                  <option value="C">C</option>
+                  <option value="B">B</option>
+                  <option value="N">N</option>
+                  <option value="E">E</option>
+                  <option value="R">R</option>
+                  <option value="S">S</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="emel"><span>Alamat Emel <span class="req">*</span></span></label>
+              <input type="email" id="emel" required placeholder="contoh@gmail.com" autocomplete="email">
+              <div class="field-note">Pengesahan pendaftaran &amp; salinan Surat Aku Janji akan dihantar ke emel ini.</div>
+            </div>
+
+            <div class="sub-group-title">Maklumat Ibu / Bapa / Penjaga</div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="namaPenjaga"><span>Nama Ibu / Bapa / Penjaga <span class="req">*</span></span></label>
+                <input type="text" id="namaPenjaga" required placeholder="Contoh: AHMAD BIN ALI">
+              </div>
+              <div class="field">
+                <label for="telPenjaga"><span>No. Telefon Ibu / Bapa / Penjaga <span class="req">*</span></span></label>
+                <input type="tel" id="telPenjaga" required inputmode="tel" placeholder="Contoh: 0198765432">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="section">
+            <div class="section-head">
+              <div class="step-num">2</div>
+              <div>
+                <h2>Pembayaran &amp; Muat Naik Resit</h2>
+                <span>Buat bayaran dahulu sebelum memuat naik bukti resit</span>
+              </div>
+            </div>
+
+            <table class="fee-table">
+              <tr>
+                <td>Sewa Loker (Sesi <span class="tahunText">2027</span>)</td>
+                <td>RM 70.00</td>
+              </tr>
+              <tr>
+                <td>Deposit Kunci (Dikembalikan mengikut syarat)</td>
+                <td>RM 30.00</td>
+              </tr>
+              <tr class="total">
+                <td>Jumlah Perlu Dibayar</td>
+                <td>RM 100.00</td>
+              </tr>
+            </table>
+
+            <div class="payment-panel">
+              <div class="bank-detail">
+                <div class="bank-item">
+                  <small>Nama Bank</small>
+                  <strong>PUBLIC BANK</strong>
+                </div>
+                <div class="bank-item">
+                  <small>Nombor Akaun</small>
+                  <div class="acct-row">
+                    <strong class="acct-num" id="acctNum">3077 5071 35</strong>
+                    <button type="button" class="copy-btn" id="copyAcctBtn" onclick="copyText('acctNum', this, 'Salin', true)">
+                      Salin
+                    </button>
+                  </div>
+                </div>
+                <div class="bank-item">
+                  <small>Nama Penerima</small>
+                  <strong>Kop Sekolah Men Convent Bukit Nanas</strong>
+                </div>
+                <div class="bank-item">
+                  <small>Rujukan Bayaran (Dicadangkan)</small>
+                  <span style="color:var(--slate-600); font-size:0.82rem;">LOKER + Nama Ringkas / Kelas Murid</span>
+                </div>
+              </div>
+
+              <div class="qr-box" id="qrBox" onclick="openQrModal()" title="Klik untuk besarkan Kod QR">
+                <img id="qrImg" src="qr.png" alt="Kod QR DuitNow" onerror="handleQrMissing()">
+                <span id="qrCaption">Klik untuk besarkan QR</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label><span>Muat Naik Resit Bayaran <span class="req">*</span></span><span class="label-hint">Imej / PDF (Maks. 5MB)</span></label>
+              <input type="file" id="resit" accept="image/*,application/pdf">
+              <div class="dropzone" id="dropzone" onclick="document.getElementById('resit').click()">
+                <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/>
+                </svg>
+                <p>Klik untuk pilih resit atau seret fail ke sini</p>
+                <small>Format disokong: JPG, PNG, WEBP, PDF</small>
+              </div>
+
+              <div class="file-preview" id="filePreview">
+                <div id="previewThumb"></div>
+                <div class="file-meta">
+                  <strong id="previewName">nama_fail.jpg</strong>
+                  <span id="previewSize">0 KB</span>
+                </div>
+                <button type="button" class="file-remove" onclick="clearFile()">Buang</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="section">
+            <div class="section-head">
+              <div class="step-num">3</div>
+              <div>
+                <h2>Surat Aku Janji &amp; Persetujuan</h2>
+                <span>Sila baca dan tandakan ketiga-tiga kotak persetujuan</span>
+              </div>
+            </div>
+
+            <div class="terms-box">
+              <strong class="terms-title">Deposit tidak akan dikembalikan sekiranya:</strong>
+              <ol>
+                <li>saya tidak memulangkan kunci pada masa yang ditetapkan</li>
+                <li>kunci loker hilang atau rosak</li>
+                <li>saya meletakkan barang larangan di dalam loker</li>
+                <li>barang peribadi saya masih di loker selepas pemulangan kunci dilaksanakan</li>
+              </ol>
+
+              <p class="terms-promise">
+                Saya berjanji akan menjaga loker yang disewa dengan sebaik mungkin dan memahami peraturan dalam aku janji ini.
+              </p>
+
+              <div class="agree-list">
+                <label class="agree-label">
+                  <input type="checkbox" id="setujuMurid" required>
+                  <span>Saya (murid) bersetuju.</span>
+                </label>
+
+                <label class="agree-label">
+                  <input type="checkbox" id="setujuPenjaga" required>
+                  <span>Ibu/bapa/penjaga saya telah membaca dan bersetuju.</span>
+                </label>
+
+                <label class="agree-label">
+                  <input type="checkbox" id="setujuData" required>
+                  <span>Saya bersetuju maklumat ini digunakan oleh koperasi untuk urusan sewaan loker.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="handover-note">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="flex-shrink:0; margin-top:1px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+              </svg>
+              <span><strong>Makluman:</strong> Tiada pemilihan nombor loker secara dalam talian. Tarikh penyerahan kunci serta agihan blok &amp; nombor loker akan dimaklumkan kemudian oleh pihak Koperasi.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner" id="btnSpinner"></span>
+            <span id="btnText">Hantar Pendaftaran &amp; Resit</span>
+          </button>
+
+          <div class="alert-box" id="errorBox"></div>
+        </form>
+
+        <!-- Success Confirmation View -->
+        <div class="success-view" id="successView">
+          <div class="success-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+          </div>
+          <h2>Pendaftaran Berjaya Diterima!</h2>
+          <p class="lead">Sila semak peti masuk emel anda (termasuk folder <i>Spam</i>) untuk salinan Surat Aku Janji.</p>
+
+          <div class="ref-box">
+            <small>Nombor Rujukan Anda</small>
+            <div class="ref-code" id="refCode">CBN-2027-001</div>
+            <button type="button" class="copy-btn" onclick="copyText('refCode', this, 'Salin No. Rujukan')">Salin No. Rujukan</button>
+          </div>
+
+          <div class="summary-mini" id="summaryMini"></div>
+
+          <p style="font-size:0.82rem; color:var(--slate-500); margin:0 0 18px;">
+            Status bayaran akan disemak oleh pihak Koperasi. Emel pengesahan bayaran &amp; makluman penyerahan kunci akan dihantar kemudian.
+          </p>
+          <button type="button" class="secondary-btn" onclick="resetForNew()">Daftar Murid Lain</button>
+        </div>
+
       </div>
+    </div>
+  </main>
 
-      <label>Emel (untuk pengesahan & salinan Aku Janji)</label>
-      <input type="email" id="emel" required placeholder="contoh@gmail.com">
-
-      <label>No. Telefon (Murid / Ibu Bapa / Penjaga)</label>
-      <input type="tel" id="telefon" required placeholder="Contoh: 0123456789">
-
-      <div class="payment-box">
-        <strong>Maklumat Pembayaran (Jumlah: RM 100.00)</strong><br>
-        <small>Sewa: RM 70.00 | Deposit: RM 30.00</small><br><br>
-        <div>Bank: <b>PUBLIC BANK</b></div>
-        <div>No. Akaun: <b>3077 5071 35</b></div>
-        <div>Penerima: <b>Kop Sekolah Men Convent Bukit Nanas</b></div>
-        <!-- Letak fail gambar kod QR bernama qr.png dalam GitHub -->
-        <img src="qr.png" alt="Kod QR DuitNow">
-      </div>
-
-      <label>Muat Naik Resit Bayaran (Gambar / PDF)</label>
-      <input type="file" id="resit" accept="image/*,application/pdf" required>
-
-      <div class="terms">
-        <strong>Syarat Deposit TIDAK Dikembalikan:</strong>
-        <ol style="margin: 6px 0 0; padding-left: 18px;">
-          <li>Tidak memulangkan kunci pada masa yang ditetapkan.</li>
-          <li>Kunci loker hilang atau rosak.</li>
-          <li>Meletakkan barang-barang larangan di dalam loker.</li>
-          <li>Barang peribadi masih berada di loker selepas pemulangan kunci.</li>
-        </ol>
-        <label class="checkbox-label">
-          <input type="checkbox" id="setuju" required>
-          <span>Saya bersetuju dengan Surat Aku Janji dan peraturan penyewaan loker di atas.</span>
-        </label>
-      </div>
-
-      <button type="submit" id="submitBtn">Hantar Pendaftaran & Resit</button>
-    </form>
-
-    <div id="msg"></div>
+  <!-- QR Zoom Modal -->
+  <div class="modal-backdrop" id="qrModal" onclick="closeQrModal(event)">
+    <div class="modal-content">
+      <img src="qr.png" alt="Kod QR DuitNow">
+      <p>Imbas atau tangkap layar (<i>screenshot</i>) kod QR ini menggunakan aplikasi bank anda. Jumlah bayaran: <strong>RM 100.00</strong></p>
+      <button type="button" class="secondary-btn" onclick="document.getElementById('qrModal').classList.remove('open')">Tutup</button>
+    </div>
   </div>
 
-  <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydwNsYBpfU64hr8GMrsbLpLf4VtkpDfdbM37BnslTpFg-EPZLK6INyd-plt7m4-1ON/exec"; // Gantikan dengan URL Apps Script anda
+  <footer>
+    &copy; <span class="tahunText">2027</span> Koperasi SMK Convent Bukit Nanas • <a href="admin.html">Portal Admin</a>
+  </footer>
 
-    async function checkQuota() {
-      const badge = document.getElementById('quotaBadge');
-      const form = document.getElementById('lockerForm');
-      try {
-        const res = await fetch(`${WEB_APP_URL}?action=quota`);
-        const data = await res.json();
-        if (data.statusSistem !== 'BUKA') {
-          badge.className = 'badge closed';
-          badge.textContent = 'Pendaftaran ditutup buat sementara waktu.';
-          return;
-        }
-        if (data.baki <= 0) {
-          badge.className = 'badge closed';
-          badge.textContent = 'Maaf, kuota 285 loker telah PENUH.';
-          return;
-        }
-        badge.textContent = `Baki Loker Tersedia: ${data.baki} /${data.maksimum}`;
-        form.style.display = 'block';
-      } catch (err) {
-        badge.className = 'badge closed';
-        badge.textContent = 'Gagal memuatkan status kuota. Sila cuba sebentar lagi.';
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydwNsYBpfU64hr8GMrsbLpLf4VtkpDfdbM37BnslTpFg-EPZLK6INyd-plt7m4-1ON/exec"; // Gantikan dengan Web App URL Apps Script anda
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    let selectedFile = null;
+    let qrAvailable = true;
+
+    function updateYearText(tahun) {
+      if (!tahun) return;
+      document.querySelectorAll('.tahunText').forEach(el => el.textContent = tahun);
+      document.title = `Sewaan Loker ${tahun} — Koperasi SMK Convent Bukit Nanas`;
+    }
+
+    function showError(message) {
+      const box = document.getElementById('errorBox');
+      box.textContent = message;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideError() {
+      document.getElementById('errorBox').style.display = 'none';
+    }
+
+    function handleQrMissing() {
+      qrAvailable = false;
+      const box = document.getElementById('qrBox');
+      box.style.cursor = 'default';
+      box.innerHTML = `<div class="qr-fallback">Fail <b>qr.png</b> belum dimuat naik.<br>Sila guna No. Akaun bank.</div>`;
+    }
+
+    function openQrModal() {
+      if (!qrAvailable) return;
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeQrModal(e) {
+      if (e.target.id === 'qrModal') {
+        document.getElementById('qrModal').classList.remove('open');
       }
     }
 
-    document.getElementById('lockerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      const msg = document.getElementById('msg');
-      btn.disabled = true;
-      btn.textContent = 'Sedang menghantar...';
-      msg.style.display = 'none';
+    async function copyText(elementId, btn, defaultLabel, stripSpaces = false) {
+      let text = document.getElementById(elementId).textContent.trim();
+      if (stripSpaces) text = text.replace(/\s+/g, '');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.classList.add('copied');
+        btn.textContent = 'Disalin!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = defaultLabel;
+        }, 2000);
+      } catch {
+        alert('Salin manual: ' + text);
+      }
+    }
 
-      const file = document.getElementById('resit').files[0];
+    // Live IC sanitiser & counter
+    const icInput = document.getElementById('ic');
+    const icCounter = document.getElementById('icCounter');
+    icInput.addEventListener('input', () => {
+      const digits = icInput.value.replace(/\D/g, '').slice(0, 12);
+      icInput.value = digits;
+      icCounter.textContent = `${digits.length} / 12 digit`;
+      icCounter.className = digits.length === 12 ? 'label-hint ok' : 'label-hint';
+    });
+
+    // Dropzone & File Handling
+    const resitInput = document.getElementById('resit');
+    const dropzone = document.getElementById('dropzone');
+
+    resitInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleFileSelect(e.target.files[0]);
+    });
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleFileSelect(file);
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function handleFileSelect(file) {
+      hideError();
+      const validType = file.type.startsWith('image/') || file.type === 'application/pdf';
+      if (!validType) {
+        showError('Format fail tidak disokong. Sila muat naik gambar (JPG/PNG) atau PDF sahaja.');
+        return;
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        showError('Saiz fail melebihi had 5MB. Sila mampatkan gambar/PDF atau guna tangkap layar (screenshot) resit.');
+        return;
+      }
+      selectedFile = file;
+      dropzone.style.display = 'none';
+      const preview = document.getElementById('filePreview');
+      const thumb = document.getElementById('previewThumb');
+      preview.style.display = 'flex';
+      document.getElementById('previewName').textContent = file.name;
+      document.getElementById('previewSize').textContent = formatBytes(file.size);
+
+      if (file.type === 'application/pdf') {
+        thumb.innerHTML = `<div class="file-pdf-icon">PDF</div>`;
+      } else {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          thumb.innerHTML = `<img src="${ev.target.result}" alt="Pratonton resit">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearFile() {
+      selectedFile = null;
+      resitInput.value = '';
+      document.getElementById('filePreview').style.display = 'none';
+      document.getElementById('previewThumb').innerHTML = '';
+      dropzone.style.display = 'block';
+    }
+
+    // Check Quota from Backend
+    async function checkQuota() {
+      const card = document.getElementById('quotaCard');
+      const statusText = document.getElementById('quotaStatusText');
+      const countText = document.getElementById('quotaCountText');
+      const track = document.getElementById('progressTrack');
+      const fill = document.getElementById('progressFill');
+      const sub = document.getElementById('quotaSub');
+      const form = document.getElementById('lockerForm');
+      const closedState = document.getElementById('closedState');
+
+      card.className = 'quota-card';
+      track.style.display = 'none';
+      countText.textContent = '';
+
+      if (WEB_APP_URL === 'WEB_APP_URL_ANDA') {
+        card.className = 'quota-card closed';
+        statusText.textContent = 'Konfigurasi Belum Lengkap';
+        sub.innerHTML = '<span>Sila masukkan Web App URL Apps Script di dalam fail <b>index.html</b>.</span>';
+        form.style.display = 'none';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=quota`);
+        const data = await res.json();
+        updateYearText(data.tahun);
+
+        const max = Number(data.maksimum) || 285;
+        const used = Number(data.jumlahDaftar) || 0;
+        const left = Number(data.baki) || 0;
+        const pct = Math.min(100, Math.round((used / max) * 100));
+
+        if (data.statusSistem !== 'BUKA') {
+          card.className = 'quota-card closed';
+          statusText.textContent = 'Pendaftaran Ditutup Sementara';
+          sub.innerHTML = '<span>Pihak Koperasi telah menutup pendaftaran buat sementara waktu.</span>';
+          form.style.display = 'none';
+          closedState.style.display = 'block';
+          document.getElementById('closedTitle').textContent = 'Pendaftaran Ditutup Buat Sementara';
+          document.getElementById('closedDesc').textContent = 'Sila semak semula kemudian atau hubungi pihak Koperasi SMK Convent Bukit Nanas.';
+          return;
+        }
+
+        if (left <= 0) {
+          card.className = 'quota-card closed';
+          statusText.textContent = 'Kuota Penuh';
+          countText.textContent = `0 / ${max}`;
+          track.style.display = 'block';
+          fill.style.width = '100%';
+          sub.innerHTML = `<span>Semua ${max} loker telah ditempah.</span>`;
+          form.style.display = 'none';
+          closedState.style.display = 'block';
+          document.getElementById('closedTitle').textContent = `Maaf, Kuota ${max} Loker Telah Penuh`;
+          document.getElementById('closedDesc').textContent = 'Terima kasih atas sambutan. Sila hubungi pihak Koperasi jika ada sebarang pertanyaan.';
+          return;
+        }
+
+        card.className = left <= 30 ? 'quota-card low' : 'quota-card open';
+        statusText.textContent = left <= 30 ? 'Hampir Penuh! Daftar Segera' : 'Pendaftaran Dibuka';
+        countText.textContent = `Baki: ${left} / ${max}`;
+        track.style.display = 'block';
+        setTimeout(() => { fill.style.width = `${pct}%`; }, 60);
+        sub.innerHTML = `<span>${used} murid telah mendaftar (${pct}% penuh)</span><span>Tiada pilihan loker</span>`;
+
+        closedState.style.display = 'none';
+        if (document.getElementById('successView').style.display !== 'block') {
+          form.style.display = 'block';
+        }
+      } catch (err) {
+        card.className = 'quota-card closed';
+        statusText.textContent = 'Gagal Memuatkan Status Kuota';
+        sub.innerHTML = `<span>Semak sambungan internet anda.</span><button type="button" class="retry-btn" onclick="checkQuota()">Cuba Semula</button>`;
+        form.style.display = 'none';
+      }
+    }
+
+    // Form Submit
+    document.getElementById('lockerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      hideError();
+
+      const nama = document.getElementById('nama').value.trim();
+      const ic = document.getElementById('ic').value.replace(/\D/g, '');
+      const tingkatan = document.getElementById('tingkatan').value;
+      const kelas = document.getElementById('kelas').value;
+      const emel = document.getElementById('emel').value.trim();
+      const telefon = document.getElementById('telefon').value.trim();
+      const namaPenjaga = document.getElementById('namaPenjaga').value.trim();
+      const telPenjaga = document.getElementById('telPenjaga').value.trim();
+      const setujuMurid = document.getElementById('setujuMurid').checked;
+      const setujuPenjaga = document.getElementById('setujuPenjaga').checked;
+      const setujuData = document.getElementById('setujuData').checked;
+
+      if (!nama) return showError('Sila masukkan nama penuh murid.');
+      if (ic.length !== 12) return showError('Sila masukkan 12 digit No. Kad Pengenalan yang sah.');
+      if (!telefon || telefon.replace(/\D/g, '').length < 9) return showError('Sila masukkan nombor telefon murid yang sah.');
+      if (!tingkatan || !kelas) return showError('Sila pilih Tingkatan dan Kelas.');
+      if (!emel || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) return showError('Sila masukkan alamat emel yang sah.');
+      if (!namaPenjaga) return showError('Sila masukkan nama ibu/bapa/penjaga.');
+      if (!telPenjaga || telPenjaga.replace(/\D/g, '').length < 9) return showError('Sila masukkan nombor telefon ibu/bapa/penjaga yang sah.');
+      if (!selectedFile) return showError('Sila muat naik resit bayaran (RM 100.00).');
+      if (!setujuMurid || !setujuPenjaga || !setujuData) {
+        return showError('Sila tandakan ketiga-tiga kotak persetujuan sebelum menghantar borang.');
+      }
+
+      const btn = document.getElementById('submitBtn');
+      const spinner = document.getElementById('btnSpinner');
+      const btnText = document.getElementById('btnText');
+      btn.disabled = true;
+      spinner.style.display = 'inline-block';
+      btnText.textContent = 'Sedang menghantar & menyimpan resit...';
+
       const reader = new FileReader();
-      reader.onload = async function() {
+      reader.onload = async () => {
         const base64Data = reader.result.split(',')[1];
         const payload = {
-          nama: document.getElementById('nama').value.trim(),
-          ic: document.getElementById('ic').value.trim(),
-          tingkatan: document.getElementById('tingkatan').value,
-          kelas: document.getElementById('kelas').value,
-          emel: document.getElementById('emel').value.trim(),
-          telefon: document.getElementById('telefon').value.trim(),
+          nama, ic, tingkatan, kelas, emel, telefon,
+          namaPenjaga, telPenjaga,
+          setujuMurid, setujuPenjaga, setujuData,
           resitBase64: base64Data,
-          resitMime: file.type
+          resitMime: selectedFile.type || 'image/jpeg'
         };
 
         try {
@@ -160,30 +1225,59 @@
             body: JSON.stringify(payload)
           });
           const result = await res.json();
-          msg.style.display = 'block';
+
           if (result.status === 'success') {
-            msg.style.background = '#dcfce7';
-            msg.style.color = '#166534';
-            msg.textContent = `Berjaya! No. Rujukan anda: ${result.rujukan}. Sila semak emel anda untuk salinan Surat Aku Janji.`;
-            document.getElementById('lockerForm').reset();
+            document.getElementById('lockerForm').style.display = 'none';
+            document.getElementById('refCode').textContent = result.rujukan;
+            const summary = document.getElementById('summaryMini');
+            summary.innerHTML = `
+              <div><span>Nama Murid</span><strong>${escapeHtml(nama.toUpperCase())}</strong></div>
+              <div><span>Kelas</span><strong>${escapeHtml(tingkatan + kelas)}</strong></div>
+              <div><span>No. IC</span><strong>${escapeHtml(ic)}</strong></div>
+              <div><span>Ibu/Bapa/Penjaga</span><strong>${escapeHtml(namaPenjaga.toUpperCase())}</strong></div>
+              <div><span>No. Tel Penjaga</span><strong>${escapeHtml(telPenjaga)}</strong></div>
+              <div><span>Emel</span><strong>${escapeHtml(emel)}</strong></div>
+              <div><span>Jumlah Bayaran</span><strong>RM 100.00 (Menunggu Semakan)</strong></div>
+            `;
+            document.getElementById('successView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             checkQuota();
           } else {
-            msg.style.background = '#fee2e2';
-            msg.style.color = '#991b1b';
-            msg.textContent = result.message;
+            showError(result.message || 'Pendaftaran gagal. Sila cuba semula.');
           }
         } catch (err) {
-          msg.style.display = 'block';
-          msg.style.background = '#fee2e2';
-          msg.style.color = '#991b1b';
-          msg.textContent = 'Ralat sambungan. Sila cuba lagi.';
+          showError('Ralat sambungan ke pelayan. Sila semak internet anda dan cuba lagi.');
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Hantar Pendaftaran & Resit';
+          spinner.style.display = 'none';
+          btnText.textContent = 'Hantar Pendaftaran & Resit';
         }
       };
-      reader.readAsDataURL(file);
+      reader.onerror = () => {
+        showError('Gagal membaca fail resit. Sila pilih fail lain.');
+        btn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = 'Hantar Pendaftaran & Resit';
+      };
+      reader.readAsDataURL(selectedFile);
     });
+
+    function resetForNew() {
+      document.getElementById('lockerForm').reset();
+      icCounter.textContent = '0 / 12 digit';
+      icCounter.className = 'label-hint';
+      clearFile();
+      hideError();
+      document.getElementById('successView').style.display = 'none';
+      checkQuota();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
 
     checkQuota();
   </script>
