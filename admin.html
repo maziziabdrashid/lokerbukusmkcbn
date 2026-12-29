@@ -230,9 +230,9 @@
     }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
     .search-input {
-      min-width: 220px;
+      min-width: 240px;
       flex: 1;
-      max-width: 300px;
+      max-width: 320px;
       padding: 8px 12px;
       border: 1.5px solid var(--slate-300);
       border-radius: var(--radius-sm);
@@ -265,9 +265,9 @@
 
     /* Table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; table-layout: auto; }
     th, td {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--slate-200);
       text-align: left;
       vertical-align: middle;
@@ -276,22 +276,33 @@
       background: var(--slate-100);
       color: var(--slate-700);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       white-space: nowrap;
     }
     tbody tr:hover { background: #f8fafc; }
+
+    /* Column Widths (Screen) */
+    .col-bil { width: 4%; text-align: center; }
+    .col-name { width: 27%; }
+    .col-class { width: 7%; }
+    .col-ic { width: 13%; }
+    .col-receipt { width: 9%; }
+    .col-status { width: 14%; }
+    .col-locker { width: 14%; }
+    .col-sign { width: 12%; }
+
     .stu-name { font-weight: 700; color: var(--slate-900); }
-    .stu-ref { font-size: 0.74rem; color: var(--slate-500); margin-top: 2px; }
-    .stu-guardian { font-size: 0.73rem; color: var(--navy-800); margin-top: 2px; font-weight: 600; }
+    .stu-ref { font-size: 0.73rem; color: var(--slate-500); margin-top: 2px; }
+    .stu-guardian { font-size: 0.72rem; color: var(--navy-800); margin-top: 2px; font-weight: 600; }
     .class-chip {
       display: inline-block;
       background: var(--navy-50);
       color: var(--navy-900);
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 3px 9px;
+      font-size: 0.76rem;
+      padding: 2px 8px;
       border-radius: 6px;
       border: 1px solid #bfdbfe;
     }
@@ -302,9 +313,9 @@
       background: #fff;
       border: 1px solid var(--slate-300);
       color: var(--navy-800);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -312,17 +323,60 @@
     .receipt-link:hover { background: var(--navy-50); border-color: var(--navy-800); }
 
     .status-select {
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 6px;
       border: 1.5px solid var(--slate-300);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      width: 100%;
     }
     .status-select.pending { background: var(--gold-100); color: var(--gold-600); border-color: #fcd34d; }
     .status-select.approved { background: var(--green-100); color: var(--green-700); border-color: #86efac; }
     .status-select.rejected { background: var(--red-100); color: var(--red-700); border-color: #fca5a5; }
+
+    /* Inline No. Loker Editor */
+    .locker-edit {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .locker-input {
+      width: 82px;
+      padding: 5px 7px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy-900);
+      background: #fff;
+    }
+    .locker-input:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.12);
+    }
+    .locker-input.saved {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .locker-save-btn {
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--navy-800);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .locker-save-btn:hover:not(:disabled) { background: var(--navy-900); }
+    .locker-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .empty-row td { text-align: center; padding: 36px 16px; color: var(--slate-500); font-weight: 500; }
 
@@ -341,14 +395,14 @@
     .print-only { display: none; }
 
     /* Print Letterhead */
-    .print-header { text-align: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #0f172a; }
+    .print-header { text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #0f172a; }
     .print-header-inner { display: flex; align-items: center; justify-content: center; gap: 14px; }
-    .print-header img { width: 52px; height: 52px; object-fit: contain; }
-    .print-header h2 { margin: 0; font-size: 14pt; color: #000; }
-    .print-header h3 { margin: 2px 0; font-size: 11pt; color: #000; font-weight: 700; }
-    .print-header p { margin: 2px 0 0; font-size: 9pt; color: #334155; }
-    .print-footer { margin-top: 24px; display: flex; justify-content: space-between; font-size: 9pt; }
-    .sig-line { width: 210px; border-top: 1px solid #000; padding-top: 4px; margin-top: 38px; text-align: center; }
+    .print-header img { width: 48px; height: 48px; object-fit: contain; }
+    .print-header h2 { margin: 0; font-size: 13pt; color: #000; }
+    .print-header h3 { margin: 2px 0; font-size: 10.5pt; color: #000; font-weight: 700; }
+    .print-header p { margin: 2px 0 0; font-size: 8.5pt; color: #334155; }
+    .print-footer { margin-top: 20px; display: flex; justify-content: space-between; font-size: 8.5pt; }
+    .sig-line { width: 200px; border-top: 1px solid #000; padding-top: 4px; margin-top: 32px; text-align: center; }
 
     /* Toast */
     .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
@@ -361,14 +415,14 @@
       font-weight: 600;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       border-left: 4px solid #22c55e;
-      max-width: 340px;
+      max-width: 360px;
       animation: slideIn 0.25s ease;
     }
     .toast.error { border-left-color: #ef4444; }
     @keyframes slideIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
     /* Print Styles */
-    @page { size: A4 portrait; margin: 12mm; }
+    @page { size: A4 portrait; margin: 10mm 11mm; }
     @media print {
       body { background: #fff !important; color: #000 !important; }
       .no-print { display: none !important; }
@@ -376,13 +430,20 @@
       .main { max-width: 100%; margin: 0; padding: 0; }
       .panel-card { border: none; box-shadow: none; border-radius: 0; }
       .table-wrap { overflow: visible; }
-      table { font-size: 9pt; border: 1px solid #000; }
-      th, td { border: 1px solid #000 !important; padding: 6px 8px !important; color: #000 !important; }
+      table { font-size: 8.8pt; border: 1px solid #000; table-layout: fixed; }
+      th, td { border: 1px solid #000 !important; padding: 5px 6px !important; color: #000 !important; word-wrap: break-word; }
       th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      /* Lebar cetakan (tanpa Blok & Tandatangan dikecilkan) */
+      .col-bil { width: 5%; }
+      .col-name { width: 42%; }
+      .col-class { width: 9%; }
+      .col-ic { width: 19%; }
+      .col-locker { width: 13%; text-align: center; font-weight: 700; }
+      .col-sign { width: 12%; }
       tbody tr { break-inside: avoid; }
-      td.sign-cell { height: 42px; }
+      td.sign-cell { height: 28px; }
       .class-chip { background: none; border: none; padding: 0; color: #000; }
-      .stu-ref { color: #333; }
+      .stu-ref { color: #333; font-size: 7pt; }
       .class-print-block { page-break-after: always; }
       .class-print-block:last-child { page-break-after: auto; }
       .class-block-header { display: none; }
@@ -475,10 +536,11 @@
       <section class="panel-card">
         <div class="toolbar no-print">
           <div class="filters">
-            <input type="text" class="search-input" id="searchInput" placeholder="Cari nama murid, penjaga, IC, rujukan..." oninput="renderTable()">
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari nama, No. Loker, penjaga, IC, rujukan..." oninput="renderTable()">
 
             <select id="filterMode" onchange="onFilterModeChange()">
               <option value="ALL">Susunan: Gabung Semua</option>
+              <option value="LOCKER">Susunan: Ikut No. Loker</option>
               <option value="ALL_GROUPED">Cetak Pecah Halaman ikut Kelas</option>
               <option value="FORM">Tapis ikut Tingkatan</option>
               <option value="CLASS">Tapis ikut Kelas</option>
@@ -502,7 +564,7 @@
 
         <div class="result-bar no-print">
           <span id="resultCount">Memaparkan 0 rekod</span>
-          <span style="font-size:0.75rem;">Tip: Menukar status kepada <b>Disahkan</b> atau <b>Ditolak</b> akan menghantar emel notifikasi automatik kepada murid.</span>
+          <span id="lockerAssignedCount" style="font-weight:700; color:var(--navy-800);">No. Loker diisi: 0 / 0</span>
         </div>
 
         <div id="tableOutput"></div>
@@ -594,7 +656,7 @@
           }
           return false;
         }
-        allRows = json.data || [];
+        allRows = (json.data || []).map(r => ({ ...r, noLoker: String(r.noLoker || '').trim() }));
         systemStatus = (json.statusSistem || 'BUKA').toUpperCase();
         if (json.tahun) updateYearText(json.tahun);
         updateToggleUI();
@@ -682,6 +744,7 @@
       const approved = allRows.filter(r => r.status === 'Disahkan').length;
       const pending = allRows.filter(r => r.status === 'Menunggu Semakan').length;
       const rejected = allRows.filter(r => r.status === 'Ditolak').length;
+      const assigned = allRows.filter(r => String(r.noLoker || '').trim() !== '').length;
       const baki = Math.max(0, DEFAULT_QUOTA - total);
 
       document.getElementById('kpiTotal').textContent = total;
@@ -690,6 +753,7 @@
       document.getElementById('kpiRevenue').textContent = `Anggaran: RM ${(approved * 100).toLocaleString('ms-MY')}.00`;
       document.getElementById('kpiPending').textContent = pending;
       document.getElementById('kpiRejected').textContent = rejected;
+      document.getElementById('lockerAssignedCount').textContent = `No. Loker diisi: ${assigned} / ${total}`;
     }
 
     function statusClass(status) {
@@ -739,6 +803,57 @@
         showToast('Ralat sambungan. Status tidak berubah.', true);
       } finally {
         selectEl.disabled = false;
+      }
+    }
+
+    async function saveLocker(btnEl) {
+      const cell = btnEl.closest('td');
+      const input = cell.querySelector('.locker-input');
+      const printVal = cell.querySelector('.locker-print-val');
+      const rowIndex = Number(btnEl.dataset.row);
+      const nama = btnEl.dataset.nama;
+      const newVal = input.value.trim().toUpperCase();
+
+      btnEl.disabled = true;
+      input.disabled = true;
+      btnEl.textContent = '...';
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'updateLocker', pass: currentPass, rowIndex, noLoker: newVal })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          const saved = json.noLoker || '';
+          input.value = saved;
+          input.dataset.prev = saved;
+          if (printVal) printVal.textContent = saved;
+          const item = allRows.find(r => r.rowIndex === rowIndex);
+          if (item) item.noLoker = saved;
+          input.classList.add('saved');
+          setTimeout(() => input.classList.remove('saved'), 1800);
+          updateKPIs();
+          showToast(saved ? `No. Loker "${saved}" disimpan untuk ${nama}.` : `No. Loker bagi ${nama} telah dikosongkan.`);
+        } else {
+          input.value = input.dataset.prev || '';
+          showToast(json.message || 'Gagal menyimpan No. Loker.', true);
+        }
+      } catch {
+        input.value = input.dataset.prev || '';
+        showToast('Ralat sambungan semasa menyimpan No. Loker.', true);
+      } finally {
+        btnEl.disabled = false;
+        input.disabled = false;
+        btnEl.textContent = 'Simpan';
+      }
+    }
+
+    function handleLockerKey(e, inputEl) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const btn = inputEl.closest('td').querySelector('.locker-save-btn');
+        if (btn) saveLocker(btn);
       }
     }
 
@@ -795,31 +910,36 @@
 
     function buildTableRows(rows) {
       if (!rows.length) {
-        return `<tr class="empty-row"><td colspan="9">Tiada rekod sepadan dengan carian atau tapisan semasa.</td></tr>`;
+        return `<tr class="empty-row"><td colspan="8">Tiada rekod sepadan dengan carian atau tapisan semasa.</td></tr>`;
       }
       return rows.map((r, i) => `
         <tr>
-          <td>${i + 1}</td>
-          <td>
+          <td class="col-bil">${i + 1}</td>
+          <td class="col-name">
             <div class="stu-name">${escapeHtml(r.nama)}</div>
             <div class="stu-ref">${escapeHtml(r.rujukan)} • ${escapeHtml(r.telefon)}</div>
             ${r.namaPenjaga ? `<div class="stu-guardian no-print">Penjaga: ${escapeHtml(r.namaPenjaga)}${r.telPenjaga ? ' (' + escapeHtml(r.telPenjaga) + ')' : ''}</div>` : ''}
           </td>
-          <td><span class="class-chip">${escapeHtml(r.kelasPenuh)}</span></td>
-          <td style="white-space:nowrap;">${escapeHtml(r.ic)}</td>
-          <td class="no-print">
+          <td class="col-class"><span class="class-chip">${escapeHtml(r.kelasPenuh)}</span></td>
+          <td class="col-ic" style="white-space:nowrap;">${escapeHtml(r.ic)}</td>
+          <td class="col-receipt no-print">
             ${r.resit ? `<a class="receipt-link" href="${escapeHtml(r.resit)}" target="_blank" rel="noopener">Lihat Resit</a>` : '-'}
           </td>
-          <td class="no-print">
+          <td class="col-status no-print">
             <select class="status-select ${statusClass(r.status)}" data-prev="${escapeHtml(r.status)}" data-nama="${escapeHtml(r.nama)}" onchange="changeStatus(this, ${r.rowIndex}, this.dataset.nama)">
               <option value="Menunggu Semakan" ${r.status === 'Menunggu Semakan' ? 'selected' : ''}>Menunggu Semakan</option>
               <option value="Disahkan" ${r.status === 'Disahkan' ? 'selected' : ''}>Disahkan</option>
               <option value="Ditolak" ${r.status === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
             </select>
           </td>
-          <td></td>
-          <td></td>
-          <td class="sign-cell"></td>
+          <td class="col-locker">
+            <div class="locker-edit no-print">
+              <input type="text" class="locker-input" value="${escapeHtml(r.noLoker)}" data-prev="${escapeHtml(r.noLoker)}" placeholder="cth: 105" onkeydown="handleLockerKey(event, this)">
+              <button type="button" class="locker-save-btn" data-row="${r.rowIndex}" data-nama="${escapeHtml(r.nama)}" onclick="saveLocker(this)">Simpan</button>
+            </div>
+            <span class="print-only locker-print-val">${escapeHtml(r.noLoker)}</span>
+          </td>
+          <td class="col-sign sign-cell"></td>
         </tr>
       `).join('');
     }
@@ -828,15 +948,14 @@
       return `
         <thead>
           <tr>
-            <th width="5%">Bil</th>
-            <th width="29%">Nama Penuh</th>
-            <th width="8%">Kelas</th>
-            <th width="14%">No. IC</th>
-            <th class="no-print" width="10%">Resit</th>
-            <th class="no-print" width="14%">Status Bayaran</th>
-            <th width="8%">Blok</th>
-            <th width="10%">No. Loker</th>
-            <th width="18%">Tandatangan</th>
+            <th class="col-bil">Bil</th>
+            <th class="col-name">Nama Penuh</th>
+            <th class="col-class">Kelas</th>
+            <th class="col-ic">No. IC</th>
+            <th class="col-receipt no-print">Resit</th>
+            <th class="col-status no-print">Status Bayaran</th>
+            <th class="col-locker">No. Loker</th>
+            <th class="col-sign">Tandatangan</th>
           </tr>
         </thead>
       `;
@@ -857,6 +976,8 @@
       } else if (mode === 'CLASS' && filterVal) {
         rows = rows.filter(r => r.kelasPenuh === filterVal);
         subtitle = `Kelas ${filterVal}`;
+      } else if (mode === 'LOCKER') {
+        subtitle = 'Disusun ikut No. Loker';
       }
 
       if (statusVal !== 'ALL') {
@@ -867,6 +988,7 @@
       if (q) {
         rows = rows.filter(r =>
           String(r.nama).toLowerCase().includes(q) ||
+          String(r.noLoker || '').toLowerCase().includes(q) ||
           String(r.ic).toLowerCase().includes(q) ||
           String(r.rujukan).toLowerCase().includes(q) ||
           String(r.kelasPenuh).toLowerCase().includes(q) ||
@@ -875,7 +997,22 @@
         );
       }
 
-      rows.sort((a, b) => String(a.kelasPenuh).localeCompare(String(b.kelasPenuh)) || String(a.nama).localeCompare(String(b.nama)));
+      if (mode === 'LOCKER') {
+        rows.sort((a, b) => {
+          const la = String(a.noLoker || '').trim();
+          const lb = String(b.noLoker || '').trim();
+          if (la && !lb) return -1;
+          if (!la && lb) return 1;
+          if (la && lb) {
+            const cmp = la.localeCompare(lb, undefined, { numeric: true, sensitivity: 'base' });
+            if (cmp !== 0) return cmp;
+          }
+          return String(a.kelasPenuh).localeCompare(String(b.kelasPenuh)) || String(a.nama).localeCompare(String(b.nama));
+        });
+      } else {
+        rows.sort((a, b) => String(a.kelasPenuh).localeCompare(String(b.kelasPenuh)) || String(a.nama).localeCompare(String(b.nama)));
+      }
+
       currentFiltered = rows;
 
       document.getElementById('resultCount').textContent = `Memaparkan ${rows.length} daripada ${allRows.length} rekod`;
@@ -934,7 +1071,7 @@
         'Bil', 'No_Rujukan', 'Nama_Penuh', 'Kelas', 'No_IC', 'Emel',
         'No_Telefon_Murid', 'Nama_Penjaga', 'No_Tel_Penjaga',
         'Setuju_Murid', 'Setuju_Penjaga', 'Setuju_Data',
-        'Status_Bayaran', 'Link_Resit', 'Blok', 'No_Loker'
+        'Status_Bayaran', 'Link_Resit', 'No_Loker'
       ];
       const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const lines = [
@@ -954,7 +1091,6 @@
           esc(r.setujuData),
           esc(r.status),
           esc(r.resit),
-          esc(r.blok),
           esc(r.noLoker)
         ].join(','))
       ];
