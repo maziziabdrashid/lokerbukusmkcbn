@@ -2,149 +2,816 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <title>Panel Admin - Loker SMK CBN 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — Sewaan Loker 2027 SMK CBN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, Arial, sans-serif; padding: 20px; background: #f3f4f6; }
-    .card { background: #fff; padding: 20px; border-radius: 10px; max-width: 1100px; margin: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
-    select, input, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; }
-    button { background: #1e40af; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button.danger { background: #dc2626; }
-    button.success { background: #16a34a; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { border: 1px solid #94a3b8; padding: 8px; text-align: left; }
-    th { background: #e2e8f0; }
+    :root {
+      --navy-950: #0b1938;
+      --navy-900: #102454;
+      --navy-800: #1e3a8a;
+      --navy-50: #eff6ff;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-100: #fef3c7;
+      --green-700: #15803d;
+      --green-100: #dcfce7;
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-md: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: #f1f5f9;
+      color: var(--slate-900);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Login Screen */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+    }
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .login-logo {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 3px solid rgba(245, 158, 11, 0.8);
+      padding: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .login-card h1 { font-size: 1.2rem; margin: 0 0 4px; color: var(--navy-900); }
+    .login-card p { font-size: 0.85rem; color: var(--slate-500); margin: 0 0 22px; }
+    .pw-group { position: relative; margin-bottom: 14px; }
+    .pw-group input {
+      width: 100%;
+      padding: 12px 44px 12px 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .pw-group input:focus { outline: none; border-color: var(--navy-800); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12); }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--slate-500);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .login-error {
+      display: none;
+      background: var(--red-100);
+      color: var(--red-700);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary { background: var(--navy-800); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-900); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--slate-700); border: 1.5px solid var(--slate-300); }
+    .btn-outline:hover:not(:disabled) { background: var(--slate-50); border-color: var(--navy-800); color: var(--navy-900); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
+
+    /* Top Nav Bar */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid rgba(245, 158, 11, 0.85);
+      flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .brand h2 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+    .brand small { color: #cbd5e1; font-size: 0.78rem; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sys-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .sys-pill.open { background: rgba(22, 163, 74, 0.22); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.4); }
+    .sys-pill.closed { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.4); }
+
+    /* Container */
+    .main { max-width: 1280px; margin: 22px auto 40px; padding: 0 20px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy-800); }
+    .kpi-card.green::before { background: #16a34a; }
+    .kpi-card.amber::before { background: var(--gold-500); }
+    .kpi-card.red::before { background: #dc2626; }
+    .kpi-card small { font-size: 0.76rem; color: var(--slate-500); font-weight: 600; display: block; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--slate-900); margin: 4px 0 2px; line-height: 1.1; }
+    .kpi-sub { font-size: 0.75rem; color: var(--slate-500); }
+
+    /* Toolbar */
+    .panel-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .search-input {
+      min-width: 220px;
+      flex: 1;
+      max-width: 300px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    .toolbar select {
+      padding: 8px 10px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--slate-900);
+    }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .result-bar {
+      padding: 9px 18px;
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      background: #fff;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    .stu-name { font-weight: 700; color: var(--slate-900); }
+    .stu-ref { font-size: 0.74rem; color: var(--slate-500); margin-top: 2px; }
+    .stu-guardian { font-size: 0.73rem; color: var(--navy-800); margin-top: 2px; font-weight: 600; }
+    .class-chip {
+      display: inline-block;
+      background: var(--navy-50);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+    }
+    .receipt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      color: var(--navy-800);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .receipt-link:hover { background: var(--navy-50); border-color: var(--navy-800); }
+
+    .status-select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--slate-300);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-select.pending { background: var(--gold-100); color: var(--gold-600); border-color: #fcd34d; }
+    .status-select.approved { background: var(--green-100); color: var(--green-700); border-color: #86efac; }
+    .status-select.rejected { background: var(--red-100); color: var(--red-700); border-color: #fca5a5; }
+
+    .empty-row td { text-align: center; padding: 36px 16px; color: var(--slate-500); font-weight: 500; }
+
+    /* Grouped Print Block */
+    .class-block-header {
+      padding: 12px 18px;
+      background: var(--navy-50);
+      border-bottom: 1.5px solid #bfdbfe;
+      border-top: 2px solid var(--navy-900);
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .print-only { display: none; }
+
+    /* Print Letterhead */
+    .print-header { text-align: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #0f172a; }
+    .print-header-inner { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .print-header img { width: 52px; height: 52px; object-fit: contain; }
+    .print-header h2 { margin: 0; font-size: 14pt; color: #000; }
+    .print-header h3 { margin: 2px 0; font-size: 11pt; color: #000; font-weight: 700; }
+    .print-header p { margin: 2px 0 0; font-size: 9pt; color: #334155; }
+    .print-footer { margin-top: 24px; display: flex; justify-content: space-between; font-size: 9pt; }
+    .sig-line { width: 210px; border-top: 1px solid #000; padding-top: 4px; margin-top: 38px; text-align: center; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--navy-950);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border-left: 4px solid #22c55e;
+      max-width: 340px;
+      animation: slideIn 0.25s ease;
+    }
+    .toast.error { border-left-color: #ef4444; }
+    @keyframes slideIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* Print Styles */
+    @page { size: A4 portrait; margin: 12mm; }
     @media print {
-      body { background: #fff; padding: 0; }
-      .card { box-shadow: none; padding: 0; max-width: 100%; }
+      body { background: #fff !important; color: #000 !important; }
       .no-print { display: none !important; }
-      .print-only { display: block; text-align: center; margin-bottom: 12px; }
+      .print-only { display: block !important; }
+      .main { max-width: 100%; margin: 0; padding: 0; }
+      .panel-card { border: none; box-shadow: none; border-radius: 0; }
+      .table-wrap { overflow: visible; }
+      table { font-size: 9pt; border: 1px solid #000; }
+      th, td { border: 1px solid #000 !important; padding: 6px 8px !important; color: #000 !important; }
+      th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tbody tr { break-inside: avoid; }
+      td.sign-cell { height: 42px; }
+      .class-chip { background: none; border: none; padding: 0; color: #000; }
+      .stu-ref { color: #333; }
+      .class-print-block { page-break-after: always; }
+      .class-print-block:last-child { page-break-after: auto; }
+      .class-block-header { display: none; }
+      .print-footer { display: flex !important; }
+    }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-val { font-size: 1.3rem; }
+      .search-input { max-width: 100%; width: 100%; }
+      .topbar { padding: 12px 14px; }
+      .main { padding: 0 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div id="loginBox" class="no-print">
-      <h2>Log Masuk Admin Koperasi SMK CBN</h2>
-      <input type="password" id="adminPass" placeholder="Masukkan kata laluan admin">
-      <button onclick="loadData()">Masuk</button>
-    </div>
 
-    <div id="panel" style="display:none;">
-      <div class="print-only">
-        <h2 style="margin:0;">SENARAI PENYERAHAN KUNCI LOKER 2027</h2>
-        <p id="printSubtitle" style="margin:4px 0;"></p>
+  <!-- Login Screen -->
+  <div class="login-shell no-print" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo" id="loginLogoWrap">
+        <img src="logo.png" alt="Logo SMK CBN" onerror="document.getElementById('loginLogoWrap').style.display='none'">
       </div>
+      <h1>Panel Admin Koperasi</h1>
+      <p>Sistem Sewaan Loker SMK Convent Bukit Nanas (<span class="tahunText">2027</span>)</p>
 
-      <div class="controls no-print">
-        <button id="toggleBtn" onclick="toggleSystem()">Tutup Sementara</button>
-        <select id="filterMode" onchange="renderTable()">
-          <option value="ALL">Susunan: Gabung Semua (Tingkatan → Kelas → Nama)</option>
-          <option value="FORM">Tapis ikut Tingkatan</option>
-          <option value="CLASS">Tapis ikut Kelas</option>
-        </select>
-        <select id="filterValue" onchange="renderTable()" style="display:none;"></select>
-        <button class="success" onclick="window.print()">Cetak Senarai (PDF)</button>
-      </div>
+      <div class="login-error" id="loginError"></div>
 
-      <table>
-        <thead>
-          <tr>
-            <th width="4%">Bil</th>
-            <th>Nama Penuh</th>
-            <th width="8%">Kelas</th>
-            <th width="12%">No. IC</th>
-            <th class="no-print">Resit</th>
-            <th class="no-print">Status Bayaran</th>
-            <th width="8%">Blok</th>
-            <th width="10%">No. Loker</th>
-            <th width="15%">Tandatangan</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
+      <form id="loginForm">
+        <div class="pw-group">
+          <input type="password" id="adminPass" placeholder="Masukkan kata laluan admin" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" onclick="togglePassword()">Tunjuk</button>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%; padding:12px;">Log Masuk</button>
+      </form>
+      <p style="margin:18px 0 0; font-size:0.78rem;"><a href="index.html" style="color:var(--navy-800); font-weight:600; text-decoration:none;">← Kembali ke Borang Murid</a></p>
     </div>
   </div>
 
+  <!-- Admin Dashboard -->
+  <div id="dashboard" style="display:none;">
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" id="navLogoWrap">
+            <img src="logo.png" alt="Logo SMK CBN" onerror="document.getElementById('navLogoWrap').style.display='none'">
+          </div>
+          <div>
+            <h2>Panel Admin Loker <span class="tahunText">2027</span></h2>
+            <small>Koperasi SMK Convent Bukit Nanas</small>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <span class="sys-pill open" id="sysStatusPill">SISTEM: BUKA</span>
+          <button class="btn btn-ghost" onclick="refreshData()" id="refreshBtn">Muat Semula</button>
+          <button class="btn btn-danger" id="toggleBtn" onclick="toggleSystem()">Tutup Sementara</button>
+          <button class="btn btn-ghost" onclick="logout()">Log Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid no-print">
+        <div class="kpi-card">
+          <small>Jumlah Pendaftaran</small>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiQuotaSub">daripada 285 loker</div>
+        </div>
+        <div class="kpi-card green">
+          <small>Bayaran Disahkan</small>
+          <div class="kpi-val" id="kpiApproved">0</div>
+          <div class="kpi-sub" id="kpiRevenue">Jumlah: RM 0.00</div>
+        </div>
+        <div class="kpi-card amber">
+          <small>Menunggu Semakan</small>
+          <div class="kpi-val" id="kpiPending">0</div>
+          <div class="kpi-sub">Perlu pengesahan resit</div>
+        </div>
+        <div class="kpi-card red">
+          <small>Bayaran Ditolak</small>
+          <div class="kpi-val" id="kpiRejected">0</div>
+          <div class="kpi-sub">Perlu tindakan murid</div>
+        </div>
+      </section>
+
+      <!-- Table & Controls -->
+      <section class="panel-card">
+        <div class="toolbar no-print">
+          <div class="filters">
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari nama murid, penjaga, IC, rujukan..." oninput="renderTable()">
+
+            <select id="filterMode" onchange="onFilterModeChange()">
+              <option value="ALL">Susunan: Gabung Semua</option>
+              <option value="ALL_GROUPED">Cetak Pecah Halaman ikut Kelas</option>
+              <option value="FORM">Tapis ikut Tingkatan</option>
+              <option value="CLASS">Tapis ikut Kelas</option>
+            </select>
+
+            <select id="filterValue" onchange="renderTable()" style="display:none;"></select>
+
+            <select id="statusFilter" onchange="renderTable()">
+              <option value="ALL">Semua Status</option>
+              <option value="Disahkan">Disahkan sahaja</option>
+              <option value="Menunggu Semakan">Menunggu Semakan</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+
+          <div class="toolbar-actions">
+            <button class="btn btn-outline" onclick="exportCsv()">Muat Turun CSV</button>
+            <button class="btn btn-success" onclick="window.print()">Cetak Senarai (PDF)</button>
+          </div>
+        </div>
+
+        <div class="result-bar no-print">
+          <span id="resultCount">Memaparkan 0 rekod</span>
+          <span style="font-size:0.75rem;">Tip: Menukar status kepada <b>Disahkan</b> atau <b>Ditolak</b> akan menghantar emel notifikasi automatik kepada murid.</span>
+        </div>
+
+        <div id="tableOutput"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-wrap no-print" id="toastWrap"></div>
+
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydwNsYBpfU64hr8GMrsbLpLf4VtkpDfdbM37BnslTpFg-EPZLK6INyd-plt7m4-1ON/exec"; // Gantikan dengan URL Apps Script anda
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbydwNsYBpfU64hr8GMrsbLpLf4VtkpDfdbM37BnslTpFg-EPZLK6INyd-plt7m4-1ON/exec"; // Gantikan dengan Web App URL Apps Script anda
+    const DEFAULT_QUOTA = 285;
     let allRows = [];
     let currentPass = "";
     let systemStatus = "BUKA";
+    let currentYear = "2027";
+    let currentFiltered = [];
 
-    async function loadData() {
-      currentPass = document.getElementById('adminPass').value;
-      const res = await fetch(`${WEB_APP_URL}?action=list&pass=${encodeURIComponent(currentPass)}`);
-      const json = await res.json();
-      if (json.status !== 'ok') { alert(json.message); return; }
-      allRows = json.data;
-      systemStatus = json.statusSistem;
-      document.getElementById('loginBox').style.display = 'none';
-      document.getElementById('panel').style.display = 'block';
-      updateToggleBtn();
-      renderTable();
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
-    function updateToggleBtn() {
+    function showToast(msg, isError = false) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = isError ? 'toast error' : 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 4000);
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('adminPass');
+      const btn = document.querySelector('.pw-toggle');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Sorok';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Tunjuk';
+      }
+    }
+
+    function updateYearText(tahun) {
+      if (!tahun) return;
+      currentYear = String(tahun);
+      document.querySelectorAll('.tahunText').forEach(el => el.textContent = currentYear);
+      document.title = `Panel Admin — Sewaan Loker ${currentYear} SMK CBN`;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('loginError');
+      errBox.style.display = 'none';
+
+      if (WEB_APP_URL === 'WEB_APP_URL_ANDA') {
+        errBox.textContent = 'Sila masukkan Web App URL Apps Script di dalam fail admin.html dahulu.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyemak...';
+      currentPass = document.getElementById('adminPass').value;
+
+      const ok = await fetchListData(true);
+      btn.disabled = false;
+      btn.textContent = 'Log Masuk';
+      if (ok) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      }
+    });
+
+    async function fetchListData(isLogin = false) {
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=list&pass=${encodeURIComponent(currentPass)}`);
+        const json = await res.json();
+        if (json.status !== 'ok') {
+          if (isLogin) {
+            const errBox = document.getElementById('loginError');
+            errBox.textContent = json.message || 'Kata laluan admin tidak sah.';
+            errBox.style.display = 'block';
+          } else {
+            showToast(json.message || 'Gagal memuatkan data.', true);
+          }
+          return false;
+        }
+        allRows = json.data || [];
+        systemStatus = (json.statusSistem || 'BUKA').toUpperCase();
+        if (json.tahun) updateYearText(json.tahun);
+        updateToggleUI();
+        updateKPIs();
+        populateFilterValueOptions();
+        renderTable();
+        return true;
+      } catch (err) {
+        if (isLogin) {
+          const errBox = document.getElementById('loginError');
+          errBox.textContent = 'Ralat sambungan ke pelayan. Sila cuba lagi.';
+          errBox.style.display = 'block';
+        } else {
+          showToast('Ralat sambungan semasa memuat semula data.', true);
+        }
+        return false;
+      }
+    }
+
+    async function refreshData() {
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memuatkan...';
+      const ok = await fetchListData(false);
+      btn.disabled = false;
+      btn.textContent = 'Muat Semula';
+      if (ok) showToast('Data terkini telah dimuatkan.');
+    }
+
+    function logout() {
+      currentPass = '';
+      allRows = [];
+      document.getElementById('adminPass').value = '';
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function updateToggleUI() {
+      const pill = document.getElementById('sysStatusPill');
       const btn = document.getElementById('toggleBtn');
       if (systemStatus === 'BUKA') {
-        btn.textContent = 'Status: BUKA (Klik untuk Tutup Sementara)';
-        btn.className = 'danger';
+        pill.className = 'sys-pill open';
+        pill.textContent = 'SISTEM: BUKA';
+        btn.className = 'btn btn-danger';
+        btn.textContent = 'Tutup Sementara';
       } else {
-        btn.textContent = 'Status: TUTUP (Klik untuk Buka Semula)';
-        btn.className = 'success';
+        pill.className = 'sys-pill closed';
+        pill.textContent = 'SISTEM: TUTUP';
+        btn.className = 'btn btn-success';
+        btn.textContent = 'Buka Semula';
       }
     }
 
     async function toggleSystem() {
-      const newStatus = systemStatus === 'BUKA' ? 'TUTUP' : 'BUKA';
-      const res = await fetch(WEB_APP_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'toggleSystem', pass: currentPass, newStatus })
-      });
-      const json = await res.json();
-      if (json.status === 'success') {
-        systemStatus = newStatus;
-        updateToggleBtn();
+      const target = systemStatus === 'BUKA' ? 'TUTUP' : 'BUKA';
+      const msg = target === 'TUTUP'
+        ? 'Anda pasti mahu MENUTUP pendaftaran buat sementara waktu?'
+        : 'Anda pasti mahu MEMBUKA SEMULA pendaftaran loker?';
+      if (!confirm(msg)) return;
+
+      const btn = document.getElementById('toggleBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'toggleSystem', pass: currentPass, newStatus: target })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          systemStatus = target;
+          updateToggleUI();
+          showToast(`Status sistem ditukar kepada: ${target}.`);
+        } else {
+          showToast(json.message || 'Gagal menukar status sistem.', true);
+        }
+      } catch {
+        showToast('Ralat sambungan semasa menukar status sistem.', true);
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    async function changeStatus(rowIndex, val) {
-      await fetch(WEB_APP_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'updateStatus', pass: currentPass, rowIndex, statusBayaran: val })
-      });
+    function updateKPIs() {
+      const total = allRows.length;
+      const approved = allRows.filter(r => r.status === 'Disahkan').length;
+      const pending = allRows.filter(r => r.status === 'Menunggu Semakan').length;
+      const rejected = allRows.filter(r => r.status === 'Ditolak').length;
+      const baki = Math.max(0, DEFAULT_QUOTA - total);
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiQuotaSub').textContent = `Baki: ${baki} daripada ${DEFAULT_QUOTA}`;
+      document.getElementById('kpiApproved').textContent = approved;
+      document.getElementById('kpiRevenue').textContent = `Anggaran: RM ${(approved * 100).toLocaleString('ms-MY')}.00`;
+      document.getElementById('kpiPending').textContent = pending;
+      document.getElementById('kpiRejected').textContent = rejected;
     }
 
-    function renderTable() {
+    function statusClass(status) {
+      if (status === 'Disahkan') return 'approved';
+      if (status === 'Ditolak') return 'rejected';
+      return 'pending';
+    }
+
+    async function changeStatus(selectEl, rowIndex, nama) {
+      const prev = selectEl.dataset.prev;
+      const next = selectEl.value;
+      if (prev === next) return;
+
+      const warnMsg = (next === 'Disahkan' || next === 'Ditolak')
+        ? `Tukar status bayaran "${nama}" kepada ${next.toUpperCase()}?\n\nEmel notifikasi akan dihantar secara automatik kepada murid.`
+        : `Tukar status bayaran "${nama}" kepada "${next}"?`;
+
+      if (!confirm(warnMsg)) {
+        selectEl.value = prev;
+        return;
+      }
+
+      selectEl.disabled = true;
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'updateStatus', pass: currentPass, rowIndex, statusBayaran: next })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          selectEl.dataset.prev = next;
+          selectEl.className = `status-select ${statusClass(next)}`;
+          const item = allRows.find(r => r.rowIndex === rowIndex);
+          if (item) item.status = next;
+          updateKPIs();
+          const emailNote = json.emailSent ? ' & emel notifikasi dihantar.' : '.';
+          showToast(`Status ${nama} dikemas kini kepada "${next}"${emailNote}`);
+          if (document.getElementById('statusFilter').value !== 'ALL') {
+            renderTable();
+          }
+        } else {
+          selectEl.value = prev;
+          showToast(json.message || 'Gagal mengemas kini status.', true);
+        }
+      } catch {
+        selectEl.value = prev;
+        showToast('Ralat sambungan. Status tidak berubah.', true);
+      } finally {
+        selectEl.disabled = false;
+      }
+    }
+
+    function onFilterModeChange() {
+      populateFilterValueOptions();
+      renderTable();
+    }
+
+    function populateFilterValueOptions() {
       const mode = document.getElementById('filterMode').value;
       const valSelect = document.getElementById('filterValue');
-      let filtered = [...allRows];
+      const currentVal = valSelect.value;
 
       if (mode === 'FORM') {
-        if (valSelect.style.display === 'none' || valSelect.dataset.mode !== 'FORM') {
-          valSelect.innerHTML = ['1','2','3','4','5'].map(f => `<option value="${f}">Tingkatan ${f}</option>`).join(''); valSelect.style.display = 'inline-block'; valSelect.dataset.mode = 'FORM'; } filtered = filtered.filter(r => r.tingkatan === valSelect.value); document.getElementById('printSubtitle').textContent = `Tingkatan ${valSelect.value}`;
+        valSelect.innerHTML = ['1', '2', '3', '4', '5'].map(f => `<option value="${f}">Tingkatan ${f}</option>`).join('');
+        valSelect.style.display = 'inline-block';
+        if (['1','2','3','4','5'].includes(currentVal)) valSelect.value = currentVal;
       } else if (mode === 'CLASS') {
-        const classes = [...new Set(allRows.map(r => r.kelasPenuh))].sort();
-        if (valSelect.style.display === 'none' || valSelect.dataset.mode !== 'CLASS') {
-          valSelect.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join(''); valSelect.style.display = 'inline-block'; valSelect.dataset.mode = 'CLASS'; } filtered = filtered.filter(r => r.kelasPenuh === valSelect.value); document.getElementById('printSubtitle').textContent = `Kelas ${valSelect.value}`;
+        const classes = [...new Set(allRows.map(r => r.kelasPenuh).filter(Boolean))].sort();
+        valSelect.innerHTML = classes.length
+          ? classes.map(c => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('')
+          : `<option value="">Tiada Kelas</option>`;
+        valSelect.style.display = 'inline-block';
+        if (classes.includes(currentVal)) valSelect.value = currentVal;
       } else {
         valSelect.style.display = 'none';
-        document.getElementById('printSubtitle').textContent = `Semua Tingkatan & Kelas`;
       }
+    }
 
-      filtered.sort((a, b) => a.kelasPenuh.localeCompare(b.kelasPenuh) || a.nama.localeCompare(b.nama));
+    function buildPrintHeader(subtitleText, count) {
+      const today = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      return `
+        <div class="print-only print-header">
+          <div class="print-header-inner">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+            <div>
+              <h2>KOPERASI SMK CONVENT BUKIT NANAS</h2>
+              <h3>SENARAI PENYERAHAN KUNCI LOKER (TAHUN ${escapeHtml(currentYear)})</h3>
+              <p>${escapeHtml(subtitleText)} &nbsp;|&nbsp; Jumlah: ${count} murid &nbsp;|&nbsp; Tarikh Cetak: ${today}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
-      document.getElementById('tbody').innerHTML = filtered.map((r, i) => `
+    function buildPrintFooter() {
+      return `
+        <div class="print-only print-footer">
+          <div class="sig-line">Disediakan oleh / Tarikh</div>
+          <div class="sig-line">Disahkan oleh / Tarikh</div>
+        </div>
+      `;
+    }
+
+    function buildTableRows(rows) {
+      if (!rows.length) {
+        return `<tr class="empty-row"><td colspan="9">Tiada rekod sepadan dengan carian atau tapisan semasa.</td></tr>`;
+      }
+      return rows.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td>${r.nama}</td>
-          <td>${r.kelasPenuh}</td>
-          <td>${r.ic}</td>
-          <td class="no-print"><a href="${r.resit}" target="_blank">Lihat Resit</a></td>
+          <td>
+            <div class="stu-name">${escapeHtml(r.nama)}</div>
+            <div class="stu-ref">${escapeHtml(r.rujukan)} • ${escapeHtml(r.telefon)}</div>
+            ${r.namaPenjaga ? `<div class="stu-guardian no-print">Penjaga: ${escapeHtml(r.namaPenjaga)}${r.telPenjaga ? ' (' + escapeHtml(r.telPenjaga) + ')' : ''}</div>` : ''}
+          </td>
+          <td><span class="class-chip">${escapeHtml(r.kelasPenuh)}</span></td>
+          <td style="white-space:nowrap;">${escapeHtml(r.ic)}</td>
           <td class="no-print">
-            <select onchange="changeStatus(${r.rowIndex}, this.value)">
+            ${r.resit ? `<a class="receipt-link" href="${escapeHtml(r.resit)}" target="_blank" rel="noopener">Lihat Resit</a>` : '-'}
+          </td>
+          <td class="no-print">
+            <select class="status-select ${statusClass(r.status)}" data-prev="${escapeHtml(r.status)}" data-nama="${escapeHtml(r.nama)}" onchange="changeStatus(this, ${r.rowIndex}, this.dataset.nama)">
               <option value="Menunggu Semakan" ${r.status === 'Menunggu Semakan' ? 'selected' : ''}>Menunggu Semakan</option>
               <option value="Disahkan" ${r.status === 'Disahkan' ? 'selected' : ''}>Disahkan</option>
               <option value="Ditolak" ${r.status === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
@@ -152,9 +819,153 @@
           </td>
           <td></td>
           <td></td>
-          <td style="height: 36px;"></td>
+          <td class="sign-cell"></td>
         </tr>
       `).join('');
+    }
+
+    function tableHeadHtml() {
+      return `
+        <thead>
+          <tr>
+            <th width="5%">Bil</th>
+            <th width="29%">Nama Penuh</th>
+            <th width="8%">Kelas</th>
+            <th width="14%">No. IC</th>
+            <th class="no-print" width="10%">Resit</th>
+            <th class="no-print" width="14%">Status Bayaran</th>
+            <th width="8%">Blok</th>
+            <th width="10%">No. Loker</th>
+            <th width="18%">Tandatangan</th>
+          </tr>
+        </thead>
+      `;
+    }
+
+    function renderTable() {
+      const mode = document.getElementById('filterMode').value;
+      const filterVal = document.getElementById('filterValue').value;
+      const statusVal = document.getElementById('statusFilter').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      let rows = [...allRows];
+      let subtitle = 'Semua Tingkatan & Kelas';
+
+      if (mode === 'FORM' && filterVal) {
+        rows = rows.filter(r => r.tingkatan === filterVal);
+        subtitle = `Tingkatan ${filterVal}`;
+      } else if (mode === 'CLASS' && filterVal) {
+        rows = rows.filter(r => r.kelasPenuh === filterVal);
+        subtitle = `Kelas ${filterVal}`;
+      }
+
+      if (statusVal !== 'ALL') {
+        rows = rows.filter(r => r.status === statusVal);
+        subtitle += ` (${statusVal})`;
+      }
+
+      if (q) {
+        rows = rows.filter(r =>
+          String(r.nama).toLowerCase().includes(q) ||
+          String(r.ic).toLowerCase().includes(q) ||
+          String(r.rujukan).toLowerCase().includes(q) ||
+          String(r.kelasPenuh).toLowerCase().includes(q) ||
+          String(r.namaPenjaga || '').toLowerCase().includes(q) ||
+          String(r.telPenjaga || '').toLowerCase().includes(q)
+        );
+      }
+
+      rows.sort((a, b) => String(a.kelasPenuh).localeCompare(String(b.kelasPenuh)) || String(a.nama).localeCompare(String(b.nama)));
+      currentFiltered = rows;
+
+      document.getElementById('resultCount').textContent = `Memaparkan ${rows.length} daripada ${allRows.length} rekod`;
+      const container = document.getElementById('tableOutput');
+
+      if (mode === 'ALL_GROUPED' && rows.length > 0) {
+        const groups = {};
+        rows.forEach(r => {
+          const k = r.kelasPenuh || 'Lain-lain';
+          if (!groups[k]) groups[k] = [];
+          groups[k].push(r);
+        });
+        const sortedKeys = Object.keys(groups).sort();
+        container.innerHTML = sortedKeys.map(k => {
+          const groupRows = groups[k];
+          const sub = statusVal !== 'ALL' ? `Kelas ${k} (${statusVal})` : `Kelas ${k}`;
+          return `
+            <div class="class-print-block">
+              <div class="class-block-header">
+                <span>Kelas ${escapeHtml(k)}</span>
+                <span>${groupRows.length} murid</span>
+              </div>
+              ${buildPrintHeader(sub, groupRows.length)}
+              <div class="table-wrap">
+                <table>
+                  ${tableHeadHtml()}
+                  <tbody>${buildTableRows(groupRows)}</tbody>
+                </table>
+              </div>
+              ${buildPrintFooter()}
+            </div>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = `
+          <div class="class-print-block">
+            ${buildPrintHeader(subtitle, rows.length)}
+            <div class="table-wrap">
+              <table>
+                ${tableHeadHtml()}
+                <tbody>${buildTableRows(rows)}</tbody>
+              </table>
+            </div>
+            ${buildPrintFooter()}
+          </div>
+        `;
+      }
+    }
+
+    function exportCsv() {
+      if (!currentFiltered.length) {
+        showToast('Tiada data untuk dimuat turun.', true);
+        return;
+      }
+      const headers = [
+        'Bil', 'No_Rujukan', 'Nama_Penuh', 'Kelas', 'No_IC', 'Emel',
+        'No_Telefon_Murid', 'Nama_Penjaga', 'No_Tel_Penjaga',
+        'Setuju_Murid', 'Setuju_Penjaga', 'Setuju_Data',
+        'Status_Bayaran', 'Link_Resit', 'Blok', 'No_Loker'
+      ];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        headers.join(','),
+        ...currentFiltered.map((r, i) => [
+          i + 1,
+          esc(r.rujukan),
+          esc(r.nama),
+          esc(r.kelasPenuh),
+          esc('=' + '"' + r.ic + '"'),
+          esc(r.emel),
+          esc('=' + '"' + r.telefon + '"'),
+          esc(r.namaPenjaga),
+          esc(r.telPenjaga ? '=' + '"' + r.telPenjaga + '"' : ''),
+          esc(r.setujuMurid),
+          esc(r.setujuPenjaga),
+          esc(r.setujuData),
+          esc(r.status),
+          esc(r.resit),
+          esc(r.blok),
+          esc(r.noLoker)
+        ].join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Senarai_Loker_SMK_CBN_${currentYear}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Fail CSV berjaya dimuat turun.');
     }
   </script>
 </body>
